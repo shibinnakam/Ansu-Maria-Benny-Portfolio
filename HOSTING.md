@@ -23,4 +23,16 @@ If you want to deploy from your terminal:
 - **Easy Updates**: Just drag and drop again to update.
 
 ---
+### How to Receive Email Notifications
+Based on your dashboard (from the sidebar on the left):
+1.  Click on **Forms** in the left sidebar.
+2.  Click the **Enable form detection** button (the big green button you see now).
+3.  Deploy your site again (Drag and Drop the folder into Netlify Drop one more time) so Netlify can find the form.
+4.  Once the form appears, scroll down to **Form notifications**.
+5.  Click **Add notification** -> **Email notification**.
+6.  Enter your email address: **ansumaria98@gmail.com**
+7.  Click **Save**.
+
+*Alternatively:* Click on **Emails and webhooks** under the **Notifications** category in the left sidebar and add the notification there.
+
 *Created for Ansu Maria Benny — Full-Stack Web Developer*

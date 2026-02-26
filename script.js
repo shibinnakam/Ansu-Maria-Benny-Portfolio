@@ -206,17 +206,32 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Simulate sending
+        // Netlify Form Submission
         const btn = form.querySelector('.btn-submit');
+        const originalBtnText = btn.innerHTML;
+
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         btn.disabled = true;
 
-        setTimeout(() => {
-            showFormMessage('Thank you! Your message has been sent successfully.', 'success');
-            form.reset();
-            btn.innerHTML = 'Submit <i class="fas fa-paper-plane"></i>';
-            btn.disabled = false;
-        }, 1500);
+        const formData = new FormData(form);
+
+        fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(formData).toString(),
+        })
+            .then(() => {
+                showFormMessage('Thank you! Your message has been sent successfully.', 'success');
+                form.reset();
+            })
+            .catch((error) => {
+                showFormMessage('Sorry, there was an error sending your message. Please try again.', 'error');
+                console.error(error);
+            })
+            .finally(() => {
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+            });
     });
 
     function isValidEmail(email) {
