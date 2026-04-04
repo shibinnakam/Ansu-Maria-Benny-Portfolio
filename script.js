@@ -148,9 +148,14 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         revealElements.forEach(selector => {
-            document.querySelectorAll(selector).forEach(el => {
-                if (!el.classList.contains('reveal')) {
-                    el.classList.add('reveal');
+            document.querySelectorAll(selector).forEach((el, index) => {
+                if (!el.classList.contains('reveal') && !el.classList.contains('reveal-left') && !el.classList.contains('reveal-right')) {
+                    // Alternate sliding from left and right
+                    if (index % 2 === 0) {
+                        el.classList.add('reveal-left');
+                    } else {
+                        el.classList.add('reveal-right');
+                    }
                 }
             });
         });
@@ -159,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     addRevealClass();
 
     function revealOnScroll() {
-        document.querySelectorAll('.reveal').forEach(el => {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
             const rect = el.getBoundingClientRect();
             const windowHeight = window.innerHeight;
             if (rect.top < windowHeight - 80) {
