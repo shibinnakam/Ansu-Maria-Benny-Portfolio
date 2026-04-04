@@ -61,6 +61,15 @@ a {
 img {
     max-width: 100%;
     display: block;
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    pointer-events: none; /* disables right-click context menu inherently on images if no link wraps it */
 }
 
 ul {

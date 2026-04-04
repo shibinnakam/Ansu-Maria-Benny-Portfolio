@@ -341,4 +341,11 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeEffect, 1000);
     }
 
+    // ====== DISABLE IMAGE SAVING / RIGHT CLICK ======
+    document.addEventListener('contextmenu', function(e) {
+        if (e.target.nodeName === 'IMG' || e.target.closest('.hero-avatar') || e.target.closest('.about-photo')) {
+            e.preventDefault();
+        }
+    });
+
 });
